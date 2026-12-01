@@ -10,17 +10,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><polygon fill='%231d9bf0' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26'/></svg>" />
 <style>
   :root {
-    --bg: #000; --hover: #080808; --pill: #181919; --card: #16181c; --line: #2f3336;
-    --text: #e7e9ea; --muted: #71767b; --blue: #1d9bf0; --blue-h: #1a8cd8;
-    --blue-soft: rgba(29,155,240,.12); --nav-bg: rgba(0,0,0,.65);
-  }
-  [data-theme="dim"] {
-    --bg: #15202b; --hover: #192734; --pill: #1e2732; --card: #1e2732; --line: #38444d;
-    --text: #f7f9f9; --muted: #8b98a5; --nav-bg: rgba(21,32,43,.75);
+    --bg: #000; --hover: rgba(231,233,234,.03); --pill: rgba(231,233,234,.1); --card: #16181c; --line: #2f3336; --line2: #536471;
+    --text: #e7e9ea; --muted: #71767b; --blue: #1d9bf0; --blue-h: #1a8cd8; --blue-soft: rgba(29,155,240,.1); --nav-bg: rgba(0,0,0,.65);
+    --btn-bg: #eff3f4; --btn-fg: #0f1419; --btn-h: #d7dbdc; color-scheme: dark;
   }
   [data-theme="light"] {
-    --bg: #fff; --hover: #f7f9f9; --pill: #eff3f4; --card: #f7f9f9; --line: #eff3f4;
-    --text: #0f1419; --muted: #536471; --nav-bg: rgba(255,255,255,.8);
+    --bg: #fff; --hover: rgba(15,20,25,.03); --pill: rgba(15,20,25,.1); --card: #f7f9f9; --line: #eff3f4; --line2: #cfd9de;
+    --text: #0f1419; --muted: #536471; --nav-bg: rgba(255,255,255,.85);
+    --btn-bg: #0f1419; --btn-fg: #fff; --btn-h: #272c30; color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -41,7 +38,7 @@
   .side { height: 100%; padding: 0 12px; display: flex; flex-direction: column; }
   .logo {
     width: 52px; height: 52px; margin: 2px 0; border-radius: 50%; display: grid; place-items: center;
-    transition: background .15s; color: var(--blue);
+    transition: background .15s; color: var(--text);
   }
   .logo .i { width: 28px; height: 28px; stroke-width: 2; }
   .logo:hover { background: var(--pill); }
@@ -53,19 +50,19 @@
   .nav a:hover { background: var(--pill); }
   .nav a .ic { width: 26px; display: grid; place-items: center; flex: none; }
   .nav a .ic .i { width: 24px; height: 24px; }
-  .nav a.active .ic .i { stroke-width: 2.2; }
+  .nav a.active .ic .i { stroke-width: 2.4; }
   .nav a .lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
-  .nav a.active { font-weight:600; background: var(--blue-soft); }
+  .nav a.active { font-weight: 700; }
   .gh {
-    margin: 16px 0 0; width: 90%; text-align: center; background: var(--blue); color: #fff; font-weight:600; font-size: 15px;
+    margin: 16px 0 0; width: 90%; text-align: center; background: var(--btn-bg); color: var(--btn-fg); font-weight: 700; font-size: 15px;
     padding: 12px 0; border-radius: 999px; transition: background .15s;
   }
-  .gh:hover { background: var(--blue-h); }
+  .gh:hover { background: var(--btn-h); }
   .me {
     margin: auto 0 12px; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 999px; transition: background .15s;
   }
   .me:hover { background: var(--pill); }
-  .me .av { width: 40px; height: 40px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; flex: none; }
+  .me .av { width: 40px; height: 40px; border-radius: 50%; background: var(--pill); color: var(--text); display: grid; place-items: center; flex: none; }
   .me .av .i { width: 20px; height: 20px; }
   .me b { display: block; font-weight:600; }
   .me span { color: var(--muted); font-size: 14px; }
@@ -84,7 +81,7 @@
     border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight:600;
     padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s;
   }
-  .themes button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .themes button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
   .themes button:not([aria-pressed="true"]):hover { color: var(--text); }
   .frame { display: block; width: 100%; height: calc(100vh - 53px); height: calc(100dvh - 53px); border: 0; background: var(--bg); }
 
@@ -136,7 +133,6 @@
       <div><h1 id="title"></h1><small id="tag"></small></div>
       <div class="themes" role="group" aria-label="Theme">
         <button data-set="light" aria-pressed="false">Light</button>
-        <button data-set="dim" aria-pressed="false">Dim</button>
         <button data-set="dark" aria-pressed="true">Dark</button>
       </div>
     </div>
@@ -165,7 +161,7 @@
     `<a data-s="${esc(slug(t.href))}" href="#${esc(slug(t.href))}" title="${esc(t.name)}"><span class="ic">${ic(t.icon)}</span><span class="lb">${esc(t.name)}</span></a>`
   ).join('');
 
-  // theme: Light / Dim / Dark
+  // theme: Light / Dark (X dropped Dim in 2026); follows the device until you pick one
   const root = document.documentElement, btns = document.querySelectorAll('.themes button');
   function setTheme(t) {
     root.dataset.theme = t;
@@ -173,8 +169,8 @@
     try { localStorage.setItem('theme', t); } catch (e) {}
     try { frame.contentWindow.postMessage({ theme: t }, '*'); } catch (e) {}
   }
-  let saved = 'dark';
-  try { saved = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+  let saved = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  try { const v = localStorage.getItem('theme'); if (v) saved = v === 'dim' ? 'dark' : v; } catch (e) {}
   setTheme(saved);
   btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
 

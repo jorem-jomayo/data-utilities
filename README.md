@@ -1,6 +1,6 @@
 # Data Utilities
 
-A set of small, single-page web tools for everyday data processing: name formatting, email lookup, reference code extraction, and Excel report generation. The landing page (`index.html`) is styled like X (Twitter), with the tools listed in a left sidebar and a feed in the middle.
+A set of small, single-page web tools for everyday data processing: name formatting, email lookup, reference code extraction, and Excel report generation. The landing page (`index.html`) is styled like X (Twitter): the tools are listed in a left sidebar and the selected tool opens in the middle of the page.
 
 **Live page:** https://joremacerado1999-lgtm.github.io/data-utilities/
 
@@ -52,15 +52,14 @@ Then go to http://localhost:8000.
 2. Open `index.html` and add one line to the `TOOLS` array in the script:
 
 ```js
-{ icon: "🧾", name: "My New Tool", tag: "short label", href: "my-new-tool.html",
-  desc: "One sentence on what it does." },
+{ icon: "🧾", name: "My New Tool", tag: "short label", href: "my-new-tool.html" },
 ```
 
-The sidebar, the feed, and the search box all update from that single entry.
+The sidebar link and the page title update from that single entry.
 
 ## Themes
 
-The landing page has three display modes, the same as X: **Light**, **Dim**, and **Dark**. The choice is saved in the browser.
+The pages use the same two themes X offers today: **Light** and **Dark** (Lights out). The theme follows your device setting until you pick one, and the choice is saved in the browser.
 
 ## A note on data
 
