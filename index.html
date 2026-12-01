@@ -12,12 +12,12 @@
   :root {
     --bg: #000; --hover: rgba(231,233,234,.03); --pill: rgba(231,233,234,.1); --card: #16181c; --line: #2f3336; --line2: #536471;
     --text: #e7e9ea; --muted: #71767b; --blue: #1d9bf0; --blue-h: #1a8cd8; --blue-soft: rgba(29,155,240,.1); --nav-bg: rgba(0,0,0,.65);
-    --btn-bg: #eff3f4; --btn-fg: #0f1419; --btn-h: #d7dbdc; color-scheme: dark;
+    --btn-bg: #eff3f4; --btn-fg: #0f1419; --btn-h: #d7dbdc; --thread: #333639; color-scheme: dark;
   }
   [data-theme="light"] {
     --bg: #fff; --hover: rgba(15,20,25,.03); --pill: rgba(15,20,25,.1); --card: #f7f9f9; --line: #eff3f4; --line2: #cfd9de;
     --text: #0f1419; --muted: #536471; --nav-bg: rgba(255,255,255,.85);
-    --btn-bg: #0f1419; --btn-fg: #fff; --btn-h: #272c30; color-scheme: light;
+    --btn-bg: #0f1419; --btn-fg: #fff; --btn-h: #272c30; --thread: #cfd9de; color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -83,7 +83,64 @@
   }
   .themes button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
   .themes button:not([aria-pressed="true"]):hover { color: var(--text); }
-  .frame { display: block; width: 100%; height: calc(100vh - 53px); height: calc(100dvh - 53px); border: 0; background: var(--bg); }
+  .frame { display: none; width: 100%; height: calc(100vh - 53px); height: calc(100dvh - 53px); border: 0; background: var(--bg); }
+
+  body.tool-open .frame { display: block; }
+  body.tool-open .home { display: none; }
+
+  /* home: the app introduced like an X profile */
+  .home { height: calc(100vh - 53px); height: calc(100dvh - 53px); overflow-y: auto; }
+  .banner { height: 150px; background: linear-gradient(120deg, #1d9bf0 0%, #7856ff 100%); }
+  .prof { padding: 12px 16px 16px; border-bottom: 1px solid var(--line); }
+  .prof .av {
+    width: 96px; height: 96px; margin-top: -60px; border-radius: 50%; background: var(--bg); border: 4px solid var(--bg);
+    display: grid; place-items: center; position: relative;
+  }
+  .prof .av .i { width: 44px; height: 44px; stroke-width: 1.6; }
+  .prof h2 { font-size: 20px; font-weight: 700; margin-top: 8px; line-height: 1.2; }
+  .prof .handle { color: var(--muted); }
+  .bio { margin-top: 12px; }
+  .meta { margin-top: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+  .meta span, .meta a { display: inline-flex; align-items: center; gap: 5px; }
+  .meta a { color: var(--blue); }
+  .meta a:hover { text-decoration: underline; }
+  .stats { margin-top: 12px; display: flex; gap: 20px; color: var(--muted); font-size: 14px; }
+  .stats b { color: var(--text); font-weight: 600; }
+
+  .pinned { display: flex; align-items: center; gap: 8px; padding: 10px 16px 0 68px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .pinned .i { width: 14px; height: 14px; }
+  .post { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .post .pa {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--pill); display: grid; place-items: center;
+    font-weight: 600; font-size: 15px;
+  }
+  .post .pa .i { width: 20px; height: 20px; }
+  .post .pb { min-width: 0; flex: 1; }
+  .post .who { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+  .post .who b { font-weight: 600; }
+  .post .who span { color: var(--muted); }
+  .post p { margin-top: 2px; overflow-wrap: anywhere; }
+  .post p + p { margin-top: 10px; }
+  .thread { position: relative; border-bottom: 0; padding-bottom: 4px; }
+  .thread:not(.last)::after { content: ""; position: absolute; left: 35px; top: 56px; bottom: 0; width: 2px; background: var(--thread); }
+  .thread + .thread::before { content: ""; position: absolute; left: 35px; top: 0; height: 12px; width: 2px; background: var(--thread); }
+  .thread.last { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .sect { padding: 14px 16px 4px; font-size: 20px; font-weight: 700; }
+  .inside { margin: 12px 16px 0; background: var(--card); border-radius: 16px; overflow: hidden; }
+  .inside h3 { font-size: 20px; font-weight: 700; padding: 12px 16px; }
+  .inside a.row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; transition: background .15s; }
+  .inside a.row:hover { background: var(--pill); }
+  .inside .ri { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
+  .inside .ri .i { width: 18px; height: 18px; }
+  .inside .rt { min-width: 0; flex: 1; }
+  .inside .rt small { display: block; color: var(--muted); font-size: 13px; }
+  .inside .rt b { font-weight: 600; }
+  .inside .rt p { color: var(--muted); font-size: 14px; margin-top: 1px; overflow-wrap: anywhere; }
+  .inside .go { flex: none; color: var(--muted); }
+  .inside .go .i { width: 18px; height: 18px; }
+  .homefoot { padding: 24px 16px 40px; text-align: center; color: var(--muted); font-size: 13px; }
+  .homefoot a { color: var(--blue); }
+  .homefoot a:hover { text-decoration: underline; }
 
   /* ── responsive: same steps X uses ── */
   @media (max-width: 1280px) {
@@ -97,7 +154,8 @@
   @media (max-width: 700px) {
     .layout { grid-template-columns: 1fr; }
     .main { border-inline: 0; padding-bottom: 56px; }
-    .frame { height: calc(100vh - 53px - 56px); height: calc(100dvh - 53px - 56px); }
+    .frame, .home { height: calc(100vh - 53px - 56px); height: calc(100dvh - 53px - 56px); }
+    .banner { height: 110px; }
     .side {
       position: fixed; inset: auto 0 0 0; top: auto; height: 56px; z-index: 10; flex-direction: row; padding: 0 4px;
       background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line);
@@ -112,13 +170,13 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M3 8h18v12H3z"/><path d="M8 8V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"/><path d="M3 13h18"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-top" viewBox="0 0 24 24"><path d="M5 3h14"/><path d="m18 13-6-6-6 6"/><path d="M12 7v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M3 8h18v12H3z"/><path d="M8 8V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"/><path d="M3 13h18"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-top" viewBox="0 0 24 24"><path d="M5 3h14"/><path d="m18 13-6-6-6 6"/><path d="M12 7v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol></defs></svg>
 
 <div class="layout">
 
   <!-- left sidebar: the tools -->
   <header class="side">
-    <a class="logo" href="#" aria-label="Home"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></a>
+    <a class="logo" href="#home" aria-label="Home"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></a>
     <nav class="nav" id="nav" aria-label="Tools"></nav>
     <a class="gh" href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener">GitHub</a>
     <a class="me" href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener">
@@ -136,6 +194,47 @@
         <button data-set="dark" aria-pressed="true">Dark</button>
       </div>
     </div>
+    <section class="home" id="home">
+      <div class="banner" aria-hidden="true"></div>
+      <div class="prof">
+        <div class="av" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg></div>
+        <h2>Jomayo Tools</h2>
+        <div class="handle">@data-utilities</div>
+        <p class="bio">Small browser tools for everyday data processing: summary templates, email lookup, reference codes, and PIF Excel reports. Pick a tool from the sidebar and it opens right here.</p>
+        <div class="meta">
+          <span><svg class="i"><use href="#i-toolbox"/></svg>Internal use only</span>
+          <a href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg>github.com/data-utilities</a>
+        </div>
+        <div class="stats"><span><b id="n-tools">5</b> Tools</span><span><b>2</b> Themes</span><span><b>0</b> Installs</span></div>
+      </div>
+
+      <div class="pinned"><svg class="i"><use href="#i-pin"/></svg>Pinned</div>
+      <article class="post">
+        <div class="pa" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg></div>
+        <div class="pb">
+          <div class="who"><b>Jomayo Tools</b><span>@data-utilities</span></div>
+          <p>Welcome. Everything for the daily data grind in one place: drop in your file, get the output you need, and move on.</p>
+          <p>No install and no login. The tools run in your browser, so your files are processed on your own device.</p>
+        </div>
+      </article>
+
+      <h3 class="sect">How it works</h3>
+      <article class="post thread">
+        <div class="pcol"><div class="pa">1</div></div>
+        <div class="pb"><div class="who"><b>Pick a tool</b></div><p>Every tool lives in the sidebar. Click one and it opens in this column, so the sidebar stays put.</p></div>
+      </article>
+      <article class="post thread">
+        <div class="pcol"><div class="pa">2</div></div>
+        <div class="pb"><div class="who"><b>Add your file</b></div><p>Drop in the Excel or CSV file the tool asks for, or paste your data when it takes text.</p></div>
+      </article>
+      <article class="post thread last">
+        <div class="pcol"><div class="pa">3</div></div>
+        <div class="pb"><div class="who"><b>Copy or download</b></div><p>Copy the result or download the finished file. Switch between Light and Dark at the top any time.</p></div>
+      </article>
+
+      <section class="inside"><h3>What's inside</h3><div id="inside"></div></section>
+      <p class="homefoot">© 2026 Internal use only · <a href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener">GitHub</a></p>
+    </section>
     <iframe class="frame" id="frame" title="Tool"></iframe>
   </main>
 
@@ -144,11 +243,11 @@
 <script>
   // To add a tool, add one line here.
   const TOOLS = [
-    { icon: "clipboard", name: "For Summary Template", tag: "for process",     href: "summary-tool.html" },
-    { icon: "inbox", name: "Email Lookup",         tag: "get email",       href: "email-lookup.html" },
-    { icon: "file", name: "Get Reference Code",   tag: "from DLX",        href: "reference-code.html" },
-    { icon: "calendar", name: "PIF NEW ENDO Mapper",  tag: "excel processor", href: "pif-new-endo-mapper.html" },
-    { icon: "top", name: "For Passes",           tag: "excel processor", href: "for-passes.html" }
+    { icon: "clipboard", name: "For Summary Template", tag: "for process",     href: "summary-tool.html", desc: "Fixes your file from INDEXONE so it becomes your SUMMARY TEMPLATE." },
+    { icon: "inbox", name: "Email Lookup",         tag: "get email",       href: "email-lookup.html", desc: "Paste the FINAL and copy the EMAIL ADDRESS." },
+    { icon: "file", name: "Get Reference Code",   tag: "from DLX",        href: "reference-code.html", desc: "Extracts the file from DLX and gets your correct REFERENCE CODE." },
+    { icon: "calendar", name: "PIF NEW ENDO Mapper",  tag: "excel processor", href: "pif-new-endo-mapper.html", desc: "Generates SUMMARY PIF HOMELOAN NEW ENDO from your PIF Excel file." },
+    { icon: "top", name: "For Passes",           tag: "excel processor", href: "for-passes.html", desc: "Extracts data from the RESULT sheet, filters BANK = \"PIF HOME LOAN\", splits CANCEL rows, and creates a UNIQ sheet." }
   ];
 
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -157,8 +256,15 @@
   const frame = document.getElementById('frame'), title = document.getElementById('title'), tag = document.getElementById('tag');
 
   // sidebar
-  document.getElementById('nav').innerHTML = TOOLS.map(t =>
+  document.getElementById('nav').innerHTML =
+    `<a data-s="home" href="#home" title="Home"><span class="ic">${ic('home')}</span><span class="lb">Home</span></a>` + TOOLS.map(t =>
     `<a data-s="${esc(slug(t.href))}" href="#${esc(slug(t.href))}" title="${esc(t.name)}"><span class="ic">${ic(t.icon)}</span><span class="lb">${esc(t.name)}</span></a>`
+  ).join('');
+
+  // "What's inside" on the home page
+  document.getElementById('n-tools').textContent = TOOLS.length;
+  document.getElementById('inside').innerHTML = TOOLS.map(t =>
+    `<a class="row" href="#${esc(slug(t.href))}"><span class="ri">${ic(t.icon)}</span><span class="rt"><small>${esc(t.tag)}</small><b>${esc(t.name)}</b><p>${esc(t.desc)}</p></span><span class="go">${ic('chevron')}</span></a>`
   ).join('');
 
   // theme: Light / Dark (X dropped Dim in 2026); follows the device until you pick one
@@ -174,15 +280,23 @@
   setTheme(saved);
   btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
 
-  // open the chosen tool in the center (the first one by default)
+  // home by default; a tool opens in the center column
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
-    const t = TOOLS.find(x => slug(x.href) === id) || TOOLS[0];
-    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.s === slug(t.href)));
-    title.textContent = t.name;
-    tag.textContent = t.tag;
-    document.title = t.name + ' · Jomayo Tools';
-    if (frame.dataset.src !== t.href) { frame.dataset.src = t.href; frame.src = t.href + '?theme=' + root.dataset.theme; }
+    const t = TOOLS.find(x => slug(x.href) === id);
+    document.body.classList.toggle('tool-open', !!t);
+    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.s === (t ? slug(t.href) : 'home')));
+    if (t) {
+      title.textContent = t.name;
+      tag.textContent = t.tag;
+      document.title = t.name + ' · Jomayo Tools';
+      if (frame.dataset.src !== t.href) { frame.dataset.src = t.href; frame.src = t.href + '?theme=' + root.dataset.theme; }
+    } else {
+      title.textContent = 'Home';
+      tag.textContent = 'Welcome';
+      document.title = 'Jomayo Tools';
+      frame.removeAttribute('src'); delete frame.dataset.src;
+    }
   }
   addEventListener('hashchange', route);
   route();

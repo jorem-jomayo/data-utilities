@@ -1,6 +1,6 @@
 # Data Utilities
 
-A set of small, single-page web tools for everyday data processing: name formatting, email lookup, reference code extraction, and Excel report generation. The landing page (`index.html`) is styled like X (Twitter): the tools are listed in a left sidebar and the selected tool opens in the middle of the page.
+A set of small, single-page web tools for everyday data processing: name formatting, email lookup, reference code extraction, and Excel report generation. The landing page (`index.html`) is styled like X (Twitter): the page opens on a Home profile that introduces the app (a pinned welcome post, how it works, and what's inside), the tools are listed in a left sidebar, and the selected tool opens in the middle of the page.
 
 **Live page:** https://joremacerado1999-lgtm.github.io/data-utilities/
 
@@ -52,10 +52,12 @@ Then go to http://localhost:8000.
 2. Open `index.html` and add one line to the `TOOLS` array in the script:
 
 ```js
-{ icon: "🧾", name: "My New Tool", tag: "short label", href: "my-new-tool.html" },
+{ icon: "file", name: "My New Tool", tag: "short label", href: "my-new-tool.html", desc: "One sentence on what it does." },
 ```
 
-The sidebar link and the page title update from that single entry.
+The `icon` is the name of an icon in the page's SVG sprite (for example `file`, `inbox`, `calendar`, `clipboard`, `top`).
+
+The sidebar link, the page title, and the "What's inside" list on Home update from that single entry.
 
 ## Themes
 
