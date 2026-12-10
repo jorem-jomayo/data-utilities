@@ -1,0 +1,5 @@
+/* Extra styles for reference-code.html */
+:root{--w:1000px}
+.upload-area input[type="file"]{display:none}
+.table-wrapper{display:none}
+.download-area{display:none}

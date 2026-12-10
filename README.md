@@ -18,16 +18,28 @@ A set of small, single-page web tools for everyday data processing: name formatt
 
 ```
 data-utilities/
-├── index.html                  # landing page with sidebar and tool list
-├── summary-tool.html
+├── index.html                  # Home page (window, sidebar, Home screen)
+├── summary-tool.html           # one HTML file per tool (markup only)
 ├── email-lookup.html
 ├── reference-code.html
 ├── pif-new-endo-mapper.html
 ├── for-passes.html
+├── favicon.svg
+├── css/
+│   ├── index.css               # Home page: window, Liquid Glass, tab bar
+│   ├── tool.css                # shared look for every tool page
+│   └── <tool-name>.css         # small extras for one tool
+├── js/
+│   ├── tools.js                # the list of tools (edit this to add one)
+│   ├── app.js                  # Home page: sidebar, routing, appearance
+│   ├── boot.js                 # sets theme before the page paints (Home)
+│   ├── theme-init.js           # same, for the tool pages
+│   ├── icons.js                # shared icon set
+│   └── <tool-name>.js          # the logic of one tool
 └── README.md
 ```
 
-Each tool is a standalone HTML file. There is no build step and no dependencies to install for the landing page.
+The HTML files hold only the markup. Styles live in `css/` and behaviour lives in `js/`. There is no build step and nothing to install; the scripts are plain JavaScript (no modules), so the site also works when you open `index.html` straight from your computer.
 
 ## Run locally
 
@@ -48,16 +60,16 @@ Then go to http://localhost:8000.
 
 ## Add a new tool
 
-1. Put the new tool's HTML file in the repo root.
-2. Open `index.html` and add one line to the `TOOLS` array in the script:
+1. Put the new tool's HTML file in the repo root. For the same look as the others, link `css/tool.css`, add `<script src="js/theme-init.js"></script>` in the `<head>`, and add `<script src="js/icons.js"></script>` right after `<body>`.
+2. Open `js/tools.js` and add one line to the `TOOLS` array:
 
 ```js
 { icon: "file", color: "green", name: "My New Tool", tag: "short label", href: "my-new-tool.html", desc: "One sentence on what it does." },
 ```
 
-The `icon` is the name of an icon in the page's SVG sprite (for example `file`, `inbox`, `calendar`, `clipboard`, `top`), and `color` is one of `blue`, `orange`, `green`, `red`, `purple`, or `teal`.
+`icon` is a name from `js/icons.js` (for example `file`, `inbox`, `calendar`, `clipboard`, `top`), and `color` is one of `blue`, `orange`, `green`, `red`, `purple`, or `teal`.
 
-The sidebar item, the tab bar on phones, the page title, and the tools list on Home all update from that single entry.
+The sidebar item, the tab bar on phones, the page title, and the tools list on Home all update from that single line.
 
 ## Appearance
 

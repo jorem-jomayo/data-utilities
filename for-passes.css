@@ -1,0 +1,12 @@
+/* Extra styles for for-passes.html */
+:root{--w:1100px}
+.drop-zone{margin:20px 0}
+#fileInput{display:none}
+.file-info{width:fit-content;max-width:100%;border-radius:999px;margin:0 0 20px}
+.toolbar{padding:0;border:0;margin:24px 0 16px}
+.table-wrapper{overflow-x:auto}
+table{min-width:700px}
+thead th:first-child{color:var(--blue)}
+tbody td{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+tbody td:first-child{font-family:'Courier New',monospace;font-weight:600;color:var(--blue)}
+@media (max-width:700px){table{min-width:500px;font-size:12.5px}thead th,tbody td{padding:6px 8px}.btn{justify-content:center}}
