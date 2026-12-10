@@ -8,21 +8,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
 <title>PIF NEW ENDO Mapper</title>
     <!-- <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Favicon for the browser tab -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><polygon fill='%231d9bf0' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26'/></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235ac8fa'/><stop offset='1' stop-color='%23007aff'/></linearGradient></defs><rect width='24' height='24' rx='6' fill='url(%23g)'/><polygon fill='white' points='12 4.5 14.2 9.3 19.4 9.9 15.6 13.4 16.6 18.6 12 16 7.4 18.6 8.4 13.4 4.6 9.9 9.8 9.3'/></svg>" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js">
     </script>
-    <script>(function(){var d=document.documentElement;try{if(window.top!==window)d.classList.add('embedded')}catch(e){d.classList.add('embedded')}var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='dim'?'dark':(t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));addEventListener('message',function(e){if(e.data&&e.data.theme)d.dataset.theme=e.data.theme})})()</script>
+    <script>(function(){var d=document.documentElement;try{if(window.top!==window)d.classList.add('embedded')}catch(e){d.classList.add('embedded')}var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')}catch(e){}d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');addEventListener('message',function(e){if(e.data&&e.data.theme)d.dataset.theme=e.data.theme})})()</script>
     <style>
-:root{--bg:#000;--hover:rgba(231,233,234,.03);--pill:rgba(231,233,234,.1);--card:#16181c;--line:#2f3336;--line2:#536471;--inp:#333639;
-  --text:#e7e9ea;--muted:#71767b;--blue:#1d9bf0;--blue-h:#1a8cd8;--blue-soft:rgba(29,155,240,.1);--nav-bg:rgba(0,0,0,.65);
-  --btn-bg:#eff3f4;--btn-fg:#0f1419;--btn-h:#d7dbdc;
-  --green:#00ba7c;--red:#f4212e;--warn:#ffd400;--green-soft:rgba(0,186,124,.12);--red-soft:rgba(244,33,46,.12);--warn-soft:rgba(255,212,0,.12);
+:root{--bg:#1c1c1e;--hover:rgba(255,255,255,.05);--pill:rgba(120,120,128,.32);--pill-h:rgba(120,120,128,.44);--card:#2c2c2e;--line:rgba(84,84,88,.6);--line2:rgba(235,235,245,.28);--inp:transparent;--fill:rgba(118,118,128,.24);
+  --text:#f5f5f7;--muted:rgba(235,235,245,.6);--blue:#0a84ff;--blue-h:#409cff;--blue-soft:rgba(10,132,255,.18);--nav-bg:rgba(28,28,30,.72);
+  --btn-bg:#0a84ff;--btn-fg:#fff;--btn-h:#409cff;
+  --green:#30d158;--red:#ff453a;--warn:#ffd60a;--green-soft:rgba(48,209,88,.16);--red-soft:rgba(255,69,58,.16);--warn-soft:rgba(255,214,10,.16);
   color-scheme:dark}
-[data-theme="light"]{--bg:#fff;--hover:rgba(15,20,25,.03);--pill:rgba(15,20,25,.1);--card:#f7f9f9;--line:#eff3f4;--line2:#cfd9de;--inp:#cfd9de;
-  --text:#0f1419;--muted:#536471;--nav-bg:rgba(255,255,255,.85);--btn-bg:#0f1419;--btn-fg:#fff;--btn-h:#272c30;
-  --green:#007a52;--red:#d4121f;--warn:#9a6b00;color-scheme:light}
+[data-theme="light"]{--bg:#fff;--hover:rgba(0,0,0,.03);--pill:rgba(120,120,128,.16);--pill-h:rgba(120,120,128,.26);--card:#f5f5f7;--line:rgba(60,60,67,.16);--line2:rgba(60,60,67,.3);--inp:transparent;--fill:rgba(118,118,128,.12);
+  --text:#1d1d1f;--muted:rgba(60,60,67,.62);--blue:#007aff;--blue-h:#0a6fe0;--blue-soft:rgba(0,122,255,.12);--nav-bg:rgba(255,255,255,.75);
+  --btn-bg:#007aff;--btn-fg:#fff;--btn-h:#0a6fe0;
+  --green:#248a3d;--red:#d70015;--warn:#a05a00;--green-soft:rgba(52,199,89,.16);--red-soft:rgba(255,59,48,.12);--warn-soft:rgba(255,149,0,.16);
+  color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 b,strong,th{font-weight:600}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -197,6 +199,32 @@ tbody tr:hover td{background:var(--hover)}
   .search-box-input{min-width:100%}.legend{flex-direction:column;gap:6px}
   .toast{white-space:normal;max-width:90%}
 }
+
+/* ── macOS / iOS 27 look ── */
+body{font-size:14.5px}
+.container,.app,.card,.dashboard{border-inline:0}
+.back-row{background:var(--nav-bg);border-bottom:1px solid var(--line)}
+.back-btn{border:0;background:var(--pill)}
+.back-btn:hover{background:var(--pill-h)}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+header,.header{border-bottom:0;padding-bottom:2px}
+.badge,.filter-badge{background:var(--blue-soft);color:var(--blue);font-weight:600}
+.email-list .badge{background:var(--blue-soft);color:var(--text)}
+.upload-area,.drop-zone{border:1.5px dashed var(--line2);border-radius:22px;background:var(--card)}
+.table-wrapper,.preview-area,.result-section,.search-box,.config-bar,.file-info{border:0;border-radius:18px;background:var(--card)}
+.result-section .email-list{background:var(--bg);border-color:var(--line)}
+.btn,.actions button,.search-row button,.copy-btn{border:0;background:var(--pill);color:var(--text);font-weight:600}
+.btn:hover,.actions button:hover,.copy-btn:hover{background:var(--pill-h)}
+.btn-primary,.btn-success,.btn.primary,.actions button:not(.secondary),.search-row button,.copy-btn.uniq-btn{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover,.btn-success:hover,.btn.primary:hover,.actions button:not(.secondary):hover,.search-row button:hover,.copy-btn.uniq-btn:hover{background:var(--btn-h)}
+.btn-danger{background:var(--red);color:#fff}
+button.btn-sm:not(.btn){border:0;background:var(--pill)}
+button.btn-sm:not(.btn):hover{background:var(--pill-h)}
+.input-area textarea,.search-row textarea,.config-group input,.config-group select,.search-box-input{background-color:var(--fill);border:1px solid transparent;border-radius:12px}
+.input-area textarea:focus,.search-row textarea:focus,.config-group input:focus,.config-group select:focus,.search-box-input:focus{background-color:var(--fill);border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.status,.notice{border-radius:14px}
+.status.success,.status.error,.status.info{border-color:transparent}
+@media (max-width:700px){.embedded .container,.embedded .app,.embedded .card,.embedded .dashboard{padding-bottom:100px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
 
 :root{--w:750px}

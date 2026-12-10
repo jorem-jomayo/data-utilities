@@ -1,291 +1,313 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
 <title>Jomayo Tools</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><polygon fill='%231d9bf0' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26'/></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235ac8fa'/><stop offset='1' stop-color='%23007aff'/></linearGradient></defs><rect width='24' height='24' rx='6' fill='url(%23g)'/><polygon fill='white' points='12 4.5 14.2 9.3 19.4 9.9 15.6 13.4 16.6 18.6 12 16 7.4 18.6 8.4 13.4 4.6 9.9 9.8 9.3'/></svg>" />
+<script>
+  // set theme + glass before first paint (no flash)
+  (function () {
+    var d = document.documentElement, mode = 'auto', g = 0.5;
+    try {
+      var v = localStorage.getItem('theme');
+      if (v === 'light' || v === 'dark' || v === 'auto') mode = v; else if (v === 'dim') mode = 'dark';
+      var s = localStorage.getItem('glass'); if (s !== null && !isNaN(+s)) g = Math.min(1, Math.max(0, +s));
+    } catch (e) {}
+    d.dataset.theme = mode === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+    d.style.setProperty('--g', g);
+  })();
+</script>
 <style>
   :root {
-    --bg: #000; --hover: rgba(231,233,234,.03); --pill: rgba(231,233,234,.1); --card: #16181c; --line: #2f3336; --line2: #536471;
-    --text: #e7e9ea; --muted: #71767b; --blue: #1d9bf0; --blue-h: #1a8cd8; --blue-soft: rgba(29,155,240,.1); --nav-bg: rgba(0,0,0,.65);
-    --btn-bg: #eff3f4; --btn-fg: #0f1419; --btn-h: #d7dbdc; --thread: #333639; color-scheme: dark;
+    --g: .5;
+    --bg: #fff; --card: #f5f5f7; --fill: rgba(118,118,128,.12); --pill: rgba(120,120,128,.16); --pill-h: rgba(120,120,128,.26);
+    --line: rgba(60,60,67,.16); --text: #1d1d1f; --muted: rgba(60,60,67,.62); --thumb: #fff;
+    --blue: #007aff; --orange: #ff9500; --green: #34c759; --red: #ff3b30; --purple: #af52de; --teal: #32ade6;
+    --tint: 255 255 255; --sel: rgba(60,60,67,.12); --sel-h: rgba(60,60,67,.07);
+    --spec: rgba(255,255,255,.8); --edge: rgba(0,0,0,.10); --winedge: rgba(0,0,0,.2);
+    --wall: radial-gradient(1100px 700px at 12% 8%, #8fcbff 0, transparent 62%), radial-gradient(900px 640px at 92% 18%, #ffb8dc 0, transparent 58%),
+            radial-gradient(1100px 800px at 62% 105%, #b7a6ff 0, transparent 62%), #dce8f8;
+    color-scheme: light;
   }
-  [data-theme="light"] {
-    --bg: #fff; --hover: rgba(15,20,25,.03); --pill: rgba(15,20,25,.1); --card: #f7f9f9; --line: #eff3f4; --line2: #cfd9de;
-    --text: #0f1419; --muted: #536471; --nav-bg: rgba(255,255,255,.85);
-    --btn-bg: #0f1419; --btn-fg: #fff; --btn-h: #272c30; --thread: #cfd9de; color-scheme: light;
+  [data-theme="dark"] {
+    --bg: #1c1c1e; --card: #2c2c2e; --fill: rgba(118,118,128,.24); --pill: rgba(120,120,128,.32); --pill-h: rgba(120,120,128,.44);
+    --line: rgba(84,84,88,.6); --text: #f5f5f7; --muted: rgba(235,235,245,.6); --thumb: #636366;
+    --blue: #0a84ff; --orange: #ff9f0a; --green: #30d158; --red: #ff453a; --purple: #bf5af2; --teal: #64d2ff;
+    --tint: 44 44 46; --sel: rgba(255,255,255,.14); --sel-h: rgba(255,255,255,.08);
+    --spec: rgba(255,255,255,.22); --edge: rgba(0,0,0,.55); --winedge: rgba(255,255,255,.14);
+    --wall: radial-gradient(1100px 700px at 12% 8%, #1d3b73 0, transparent 62%), radial-gradient(900px 640px at 92% 18%, #5a2a62 0, transparent 58%),
+            radial-gradient(1100px 800px at 62% 105%, #2c2a7a 0, transparent 62%), #0a0d18;
+    color-scheme: dark;
   }
+  @media (prefers-reduced-transparency: reduce) { :root { --g: 1 !important; } }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 15px; line-height: 1.33; -webkit-font-smoothing: antialiased; transition: background .2s, color .2s;
-  }
   html, body { height: 100%; overflow: hidden; }
-  b, strong { font-weight: 600; }
-  .i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  body {
+    background: var(--wall) fixed; color: var(--text); padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px; line-height: 1.4; -webkit-font-smoothing: antialiased; transition: color .2s;
+  }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  b, strong { font-weight: 600; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 1px; }
+  .i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* ── sidebar + one wide column ── */
-  .layout { display: grid; grid-template-columns: 275px minmax(0, 1100px); justify-content: center; height: 100vh; height: 100dvh; }
+  /* ── the window ── */
+  .win {
+    max-width: 1480px; height: calc(100vh - 40px); height: calc(100dvh - 40px); margin: 0 auto; border-radius: 26px; overflow: hidden;
+    display: grid; grid-template-columns: 264px minmax(0, 1fr);
+    box-shadow: 0 0 0 1px var(--winedge), 0 30px 80px rgba(0,0,0,.32), 0 8px 24px rgba(0,0,0,.16);
+  }
 
-  /* left sidebar */
-  .side { height: 100%; padding: 0 12px; display: flex; flex-direction: column; }
-  .logo {
-    width: 52px; height: 52px; margin: 2px 0; border-radius: 50%; display: grid; place-items: center;
-    transition: background .15s; color: var(--text);
+  /* liquid glass: reduced default transparency, dark edge, bright specular (iOS 27 / macOS 27) */
+  .side, .pop {
+    background: rgb(var(--tint) / calc(.34 + var(--g) * .56));
+    -webkit-backdrop-filter: blur(30px) saturate(185%); backdrop-filter: blur(30px) saturate(185%);
   }
-  .logo .i { width: 28px; height: 28px; stroke-width: 2; }
-  .logo:hover { background: var(--pill); }
-  .nav { display: flex; flex-direction: column; align-items: stretch; margin-top: 2px; }
-  .nav a {
-    display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 999px;
-    font-size: 16px; transition: background .15s; width: 100%;
-  }
-  .nav a:hover { background: var(--pill); }
-  .nav a .ic { width: 26px; display: grid; place-items: center; flex: none; }
-  .nav a .ic .i { width: 24px; height: 24px; }
-  .nav a.active .ic .i { stroke-width: 2.4; }
-  .nav a .lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
-  .nav a.active { font-weight: 700; }
-  .gh {
-    margin: 16px 0 0; width: 90%; text-align: center; background: var(--btn-bg); color: var(--btn-fg); font-weight: 700; font-size: 15px;
-    padding: 12px 0; border-radius: 999px; transition: background .15s;
-  }
-  .gh:hover { background: var(--btn-h); }
-  .me {
-    margin: auto 0 12px; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 999px; transition: background .15s;
-  }
-  .me:hover { background: var(--pill); }
-  .me .av { width: 40px; height: 40px; border-radius: 50%; background: var(--pill); color: var(--text); display: grid; place-items: center; flex: none; }
-  .me .av .i { width: 20px; height: 20px; }
-  .me b { display: block; font-weight:600; }
-  .me span { color: var(--muted); font-size: 14px; }
+  .pop { box-shadow: inset 0 1px 0 var(--spec), inset 0 0 0 1px var(--edge), 0 18px 50px rgba(0,0,0,.28); }
 
-  /* center: header + the open tool */
-  .main { border-inline: 1px solid var(--line); min-width: 0; height: 100%; overflow: hidden; }
-  .head {
-    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 0 16px; height: 53px; background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+  /* sidebar runs the full height of the window; icons keep their colour */
+  .side { display: flex; flex-direction: column; min-height: 0; padding: 0 10px 10px; border-right: 1px solid var(--line); }
+  .lights { display: flex; gap: 8px; padding: 18px 10px 14px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.28); }
+  .lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+  .nav { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; overflow-y: auto; }
+  .sec { font-size: 12px; font-weight: 600; color: var(--muted); padding: 16px 10px 4px; }
+  .nav a, .gh {
+    display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; transition: background .15s; white-space: nowrap;
   }
-  .head h1 { font-size: 18px; font-weight:600; line-height: 1.1; }
-  .head small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
-  .themes { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-  .themes button {
-    border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight:600;
-    padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s;
-  }
-  .themes button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
-  .themes button:not([aria-pressed="true"]):hover { color: var(--text); }
-  .frame { display: none; width: 100%; height: calc(100vh - 53px); height: calc(100dvh - 53px); border: 0; background: var(--bg); }
+  .nav a:hover, .gh:hover { background: var(--sel-h); }
+  .nav a.active { background: var(--sel); font-weight: 600; }
+  .nav .ic { display: grid; place-items: center; width: 22px; flex: none; }
+  .nav .ic .i { width: 20px; height: 20px; stroke-width: 1.9; }
+  .nav .lb { overflow: hidden; text-overflow: ellipsis; }
+  .gh .ic { display: grid; place-items: center; width: 22px; color: var(--muted); }
+  .gh .ic .i { width: 19px; height: 19px; }
 
+  /* content */
+  .main { background: var(--bg); display: grid; grid-template-rows: 54px minmax(0, 1fr); min-width: 0; min-height: 0; position: relative; }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 0 14px 0 22px; border-bottom: 1px solid var(--line); position: relative; }
+  .ttl { min-width: 0; flex: 1; }
+  .bar h1 { font-size: 16px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar small { display: block; font-size: 12px; color: var(--muted); }
+  .ibtn { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--pill); display: grid; place-items: center; cursor: pointer; transition: background .15s; }
+  .ibtn:hover, .ibtn[aria-expanded="true"] { background: var(--pill-h); }
+  .ibtn .i { width: 19px; height: 19px; }
+  .pane { min-height: 0; overflow-y: auto; position: relative; }
+  .frame { display: none; width: 100%; height: 100%; border: 0; background: var(--bg); }
   body.tool-open .frame { display: block; }
   body.tool-open .home { display: none; }
+  body.tool-open .pane { overflow: hidden; }
 
-  /* home: the app introduced like an X profile */
-  .home { height: calc(100vh - 53px); height: calc(100dvh - 53px); overflow-y: auto; }
-  .banner { height: 150px; background: linear-gradient(120deg, #1d9bf0 0%, #7856ff 100%); }
-  .prof { padding: 12px 16px 16px; border-bottom: 1px solid var(--line); }
-  .prof .av {
-    width: 96px; height: 96px; margin-top: -60px; border-radius: 50%; background: var(--bg); border: 4px solid var(--bg);
-    display: grid; place-items: center; position: relative;
-  }
-  .prof .av .i { width: 44px; height: 44px; stroke-width: 1.6; }
-  .prof h2 { font-size: 20px; font-weight: 700; margin-top: 8px; line-height: 1.2; }
-  .prof .handle { color: var(--muted); }
-  .bio { margin-top: 12px; }
-  .meta { margin-top: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
-  .meta span, .meta a { display: inline-flex; align-items: center; gap: 5px; }
-  .meta a { color: var(--blue); }
-  .meta a:hover { text-decoration: underline; }
-  .stats { margin-top: 12px; display: flex; gap: 20px; color: var(--muted); font-size: 14px; }
-  .stats b { color: var(--text); font-weight: 600; }
+  /* appearance popover */
+  .pop { position: absolute; top: 60px; right: 14px; width: 292px; padding: 14px; border-radius: 20px; z-index: 30; }
+  .pop[hidden] { display: none; }
+  .plabel { font-size: 12px; font-weight: 600; color: var(--muted); margin: 2px 2px 8px; }
+  .plabel:not(:first-child) { margin-top: 16px; }
+  .seg { display: flex; background: var(--fill); border-radius: 11px; padding: 2px; }
+  .seg button { flex: 1; border: 0; background: none; font-size: 13px; font-weight: 500; padding: 6px 0; border-radius: 9px; cursor: pointer; transition: background .15s; }
+  .seg button[aria-pressed="true"] { background: var(--thumb); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--fill); }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--fill); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.4); border: 0; }
+  input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.4); border: 0; }
+  .slab { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin: 0 2px; }
 
-  .pinned { display: flex; align-items: center; gap: 8px; padding: 10px 16px 0 68px; color: var(--muted); font-size: 13px; font-weight: 600; }
-  .pinned .i { width: 14px; height: 14px; }
-  .post { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-  .post .pa {
-    flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--pill); display: grid; place-items: center;
-    font-weight: 600; font-size: 15px;
+  /* home */
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  .hero { text-align: center; padding: 44px 20px 8px; }
+  .appicon {
+    width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 22px; position: relative; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(150deg, #5ac8fa 0%, #007aff 55%, #5856d6 100%);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 0 0 1px rgba(0,0,0,.18), 0 14px 30px rgba(0,122,255,.35);
   }
-  .post .pa .i { width: 20px; height: 20px; }
-  .post .pb { min-width: 0; flex: 1; }
-  .post .who { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
-  .post .who b { font-weight: 600; }
-  .post .who span { color: var(--muted); }
-  .post p { margin-top: 2px; overflow-wrap: anywhere; }
-  .post p + p { margin-top: 10px; }
-  .thread { position: relative; border-bottom: 0; padding-bottom: 4px; }
-  .thread:not(.last)::after { content: ""; position: absolute; left: 35px; top: 56px; bottom: 0; width: 2px; background: var(--thread); }
-  .thread + .thread::before { content: ""; position: absolute; left: 35px; top: 0; height: 12px; width: 2px; background: var(--thread); }
-  .thread.last { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-  .sect { padding: 14px 16px 4px; font-size: 20px; font-weight: 700; }
-  .inside { margin: 12px 16px 0; background: var(--card); border-radius: 16px; overflow: hidden; }
-  .inside h3 { font-size: 20px; font-weight: 700; padding: 12px 16px; }
-  .inside a.row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; transition: background .15s; }
-  .inside a.row:hover { background: var(--pill); }
-  .inside .ri { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
-  .inside .ri .i { width: 18px; height: 18px; }
-  .inside .rt { min-width: 0; flex: 1; }
-  .inside .rt small { display: block; color: var(--muted); font-size: 13px; }
-  .inside .rt b { font-weight: 600; }
-  .inside .rt p { color: var(--muted); font-size: 14px; margin-top: 1px; overflow-wrap: anywhere; }
-  .inside .go { flex: none; color: var(--muted); }
-  .inside .go .i { width: 18px; height: 18px; }
-  .homefoot { padding: 24px 16px 40px; text-align: center; color: var(--muted); font-size: 13px; }
-  .homefoot a { color: var(--blue); }
-  .homefoot a:hover { text-decoration: underline; }
+  .appicon::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.35), transparent 48%); }
+  .appicon .i { width: 46px; height: 46px; stroke-width: 1.9; position: relative; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+  .hero h2 { font-size: 32px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 460px; margin: 8px auto 0; }
+  .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px; border-radius: 999px; border: 0;
+    background: var(--pill); font-weight: 600; font-size: 15px; cursor: pointer; transition: background .15s, filter .15s;
+  }
+  .btn:hover { background: var(--pill-h); }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+  .btn.primary:hover { background: var(--blue); filter: brightness(1.1); }
+  .sh { font-size: 13px; font-weight: 600; color: var(--muted); margin: 30px 16px 8px; }
+  .group { background: var(--card); border-radius: 18px; overflow: hidden; }
+  .row { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 58px; transition: background .15s; }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 66px; right: 0; height: 1px; background: var(--line); }
+  a.row:hover { background: var(--sel-h); }
+  .sq { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: var(--c, var(--blue)); font-weight: 700; }
+  .sq.n { background: var(--pill); color: var(--text); }
+  .sq .i { width: 21px; height: 21px; }
+  .rt { min-width: 0; flex: 1; }
+  .rt b { display: block; font-weight: 600; }
+  .rt p { color: var(--muted); font-size: 14px; margin-top: 1px; overflow-wrap: anywhere; }
+  .go { color: var(--muted); flex: none; } .go .i { width: 18px; height: 18px; }
+  .note { text-align: center; color: var(--muted); font-size: 13px; margin: 26px 0 0; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 36px; }
 
-  /* ── responsive: same steps X uses ── */
-  @media (max-width: 1280px) {
-    .layout { grid-template-columns: 88px minmax(0, 1100px); }
-    .nav { align-items: center; }
-    .nav a { padding: 12px; width: auto; }
-    .nav a .lb, .gh, .me div { display: none; }
-    .logo, .me { margin-inline: auto; }
-    .me { padding: 8px; }
+  /* ── iPad-style rail ── */
+  @media (max-width: 1000px) {
+    .win { grid-template-columns: 72px minmax(0, 1fr); }
+    .lights { padding-inline: 0; justify-content: center; gap: 6px; }
+    .sec, .lb { display: none; }
+    .nav a, .gh { justify-content: center; padding: 0; }
   }
+  /* ── iOS 27: full screen content + floating glass tab bar ── */
   @media (max-width: 700px) {
-    .layout { grid-template-columns: 1fr; }
-    .main { border-inline: 0; padding-bottom: 56px; }
-    .frame, .home { height: calc(100vh - 53px - 56px); height: calc(100dvh - 53px - 56px); }
-    .banner { height: 110px; }
+    body { padding: 0; }
+    .win { display: block; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; position: relative; max-width: none; }
+    .main { height: 100%; }
     .side {
-      position: fixed; inset: auto 0 0 0; top: auto; height: 56px; z-index: 10; flex-direction: row; padding: 0 4px;
-      background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line);
-      padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: content-box;
+      position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); height: 66px;
+      flex-direction: row; padding: 6px; border-radius: 33px; border-right: 0;
+      box-shadow: inset 0 1px 0 var(--spec), inset 0 0 0 1px var(--edge), 0 14px 34px rgba(0,0,0,.28);
     }
-    .logo, .me, .gh { display: none; }
-    .nav { flex-direction: row; justify-content: space-around; width: 100%; margin: 0; }
-    .nav a { padding: 8px; width: auto; }
-    .themes button { padding: 5px 8px; }
+    .lights, .gh { display: none; }
+    .nav { flex-direction: row; justify-content: space-around; align-items: center; overflow: visible; gap: 0; }
+    .nav a { width: 100%; max-width: 54px; height: 52px; border-radius: 26px; padding: 0; }
+    .nav .ic .i { width: 23px; height: 23px; }
+    .pane { padding-bottom: 96px; }
+    body.tool-open .pane { padding-bottom: 0; }
+    .hero { padding-top: 28px; }
+    .hero h2 { font-size: 28px; }
+    .pop { right: 10px; left: 10px; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M3 8h18v12H3z"/><path d="M8 8V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"/><path d="M3 13h18"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-top" viewBox="0 0 24 24"><path d="M5 3h14"/><path d="m18 13-6-6-6 6"/><path d="M12 7v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M3 8h18v12H3z"/><path d="M8 8V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"/><path d="M3 13h18"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-top" viewBox="0 0 24 24"><path d="M5 3h14"/><path d="m18 13-6-6-6 6"/><path d="M12 7v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-appearance" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol></defs></svg>
+<div class="win">
 
-<div class="layout">
-
-  <!-- left sidebar: the tools -->
-  <header class="side">
-    <a class="logo" href="#home" aria-label="Home"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></a>
+  <aside class="side">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
     <nav class="nav" id="nav" aria-label="Tools"></nav>
-    <a class="gh" href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener">GitHub</a>
-    <a class="me" href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener">
-      <div class="av" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-toolbox"/></svg></div>
-      <div><b>Jomayo</b><span>@data-utilities</span></div>
+    <a class="gh" href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener" title="GitHub">
+      <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><span class="lb">GitHub</span>
     </a>
-  </header>
+  </aside>
 
-  <!-- center: the selected tool opens here -->
-  <main class="main">
-    <div class="head">
-      <div><h1 id="title"></h1><small id="tag"></small></div>
-      <div class="themes" role="group" aria-label="Theme">
-        <button data-set="light" aria-pressed="false">Light</button>
-        <button data-set="dark" aria-pressed="true">Dark</button>
+  <div class="main">
+    <header class="bar">
+      <div class="ttl"><h1 id="title"></h1><small id="tag"></small></div>
+      <button class="ibtn" id="apBtn" aria-label="Appearance" aria-haspopup="dialog" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-appearance"/></svg></button>
+      <div class="pop" id="pop" role="dialog" aria-label="Appearance" hidden>
+        <div class="plabel">Appearance</div>
+        <div class="seg" id="seg" role="group" aria-label="Appearance">
+          <button data-set="auto" aria-pressed="false">Auto</button>
+          <button data-set="light" aria-pressed="false">Light</button>
+          <button data-set="dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="plabel">Liquid Glass</div>
+        <input type="range" id="glass" min="0" max="100" step="1" value="50" aria-label="Liquid Glass transparency" />
+        <div class="slab"><span>Clear</span><span>Tinted</span></div>
       </div>
+    </header>
+
+    <div class="pane">
+      <section class="home" id="home">
+        <div class="hero">
+          <div class="appicon" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></div>
+          <h2>Jomayo Tools</h2>
+          <p>Small browser tools for everyday data processing. Pick a tool, drop in your file, and you're done.</p>
+          <div class="cta">
+            <a class="btn primary" id="start" href="#">Get started</a>
+            <a class="btn" href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+        <div class="wrap">
+          <h3 class="sh">How it works</h3>
+          <div class="group">
+            <div class="row"><span class="sq n">1</span><span class="rt"><b>Pick a tool</b><p>Every tool lives in the sidebar (or the tab bar on phones). Tap one and it opens right here.</p></span></div>
+            <div class="row"><span class="sq n">2</span><span class="rt"><b>Add your file</b><p>Drop in the Excel or CSV file the tool asks for, or paste your data when it takes text.</p></span></div>
+            <div class="row"><span class="sq n">3</span><span class="rt"><b>Copy or download</b><p>Copy the result or download the finished file.</p></span></div>
+          </div>
+          <h3 class="sh">Tools</h3>
+          <div class="group" id="inside"></div>
+          <p class="note">No install and no login. Everything runs in your browser, so your files are processed on your own device.</p>
+          <p class="foot">© 2026 Internal use only</p>
+        </div>
+      </section>
+      <iframe class="frame" id="frame" title="Tool"></iframe>
     </div>
-    <section class="home" id="home">
-      <div class="banner" aria-hidden="true"></div>
-      <div class="prof">
-        <div class="av" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg></div>
-        <h2>Jomayo Tools</h2>
-        <div class="handle">@data-utilities</div>
-        <p class="bio">Small browser tools for everyday data processing: summary templates, email lookup, reference codes, and PIF Excel reports. Pick a tool from the sidebar and it opens right here.</p>
-        <div class="meta">
-          <span><svg class="i"><use href="#i-toolbox"/></svg>Internal use only</span>
-          <a href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg>github.com/data-utilities</a>
-        </div>
-        <div class="stats"><span><b id="n-tools">5</b> Tools</span><span><b>2</b> Themes</span><span><b>0</b> Installs</span></div>
-      </div>
-
-      <div class="pinned"><svg class="i"><use href="#i-pin"/></svg>Pinned</div>
-      <article class="post">
-        <div class="pa" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg></div>
-        <div class="pb">
-          <div class="who"><b>Jomayo Tools</b><span>@data-utilities</span></div>
-          <p>Welcome. Everything for the daily data grind in one place: drop in your file, get the output you need, and move on.</p>
-          <p>No install and no login. The tools run in your browser, so your files are processed on your own device.</p>
-        </div>
-      </article>
-
-      <h3 class="sect">How it works</h3>
-      <article class="post thread">
-        <div class="pcol"><div class="pa">1</div></div>
-        <div class="pb"><div class="who"><b>Pick a tool</b></div><p>Every tool lives in the sidebar. Click one and it opens in this column, so the sidebar stays put.</p></div>
-      </article>
-      <article class="post thread">
-        <div class="pcol"><div class="pa">2</div></div>
-        <div class="pb"><div class="who"><b>Add your file</b></div><p>Drop in the Excel or CSV file the tool asks for, or paste your data when it takes text.</p></div>
-      </article>
-      <article class="post thread last">
-        <div class="pcol"><div class="pa">3</div></div>
-        <div class="pb"><div class="who"><b>Copy or download</b></div><p>Copy the result or download the finished file. Switch between Light and Dark at the top any time.</p></div>
-      </article>
-
-      <section class="inside"><h3>What's inside</h3><div id="inside"></div></section>
-      <p class="homefoot">© 2026 Internal use only · <a href="https://github.com/joremacerado1999-lgtm/data-utilities" target="_blank" rel="noopener">GitHub</a></p>
-    </section>
-    <iframe class="frame" id="frame" title="Tool"></iframe>
-  </main>
+  </div>
 
 </div>
 
 <script>
-  // To add a tool, add one line here.
+  // To add a tool, add one line here. color: blue, orange, green, red, purple, teal
   const TOOLS = [
-    { icon: "clipboard", name: "For Summary Template", tag: "for process",     href: "summary-tool.html", desc: "Fixes your file from INDEXONE so it becomes your SUMMARY TEMPLATE." },
-    { icon: "inbox", name: "Email Lookup",         tag: "get email",       href: "email-lookup.html", desc: "Paste the FINAL and copy the EMAIL ADDRESS." },
-    { icon: "file", name: "Get Reference Code",   tag: "from DLX",        href: "reference-code.html", desc: "Extracts the file from DLX and gets your correct REFERENCE CODE." },
-    { icon: "calendar", name: "PIF NEW ENDO Mapper",  tag: "excel processor", href: "pif-new-endo-mapper.html", desc: "Generates SUMMARY PIF HOMELOAN NEW ENDO from your PIF Excel file." },
-    { icon: "top", name: "For Passes",           tag: "excel processor", href: "for-passes.html", desc: "Extracts data from the RESULT sheet, filters BANK = \"PIF HOME LOAN\", splits CANCEL rows, and creates a UNIQ sheet." }
+    { icon: "clipboard", color: "blue",   name: "For Summary Template", tag: "for process",     href: "summary-tool.html",        desc: "Fixes your file from INDEXONE so it becomes your SUMMARY TEMPLATE." },
+    { icon: "inbox",     color: "orange", name: "Email Lookup",         tag: "get email",       href: "email-lookup.html",        desc: "Paste the FINAL and copy the EMAIL ADDRESS." },
+    { icon: "file",      color: "green",  name: "Get Reference Code",   tag: "from DLX",        href: "reference-code.html",      desc: "Extracts the file from DLX and gets your correct REFERENCE CODE." },
+    { icon: "calendar",  color: "red",    name: "PIF NEW ENDO Mapper",  tag: "excel processor", href: "pif-new-endo-mapper.html", desc: "Generates SUMMARY PIF HOMELOAN NEW ENDO from your PIF Excel file." },
+    { icon: "top",       color: "purple", name: "For Passes",           tag: "excel processor", href: "for-passes.html",          desc: "Extracts data from the RESULT sheet, filters BANK = \"PIF HOME LOAN\", splits CANCEL rows, and creates a UNIQ sheet." }
   ];
 
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ic = n => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   const slug = h => h.replace(/\.html$/, '');
-  const frame = document.getElementById('frame'), title = document.getElementById('title'), tag = document.getElementById('tag');
+  const $ = id => document.getElementById(id);
+  const frame = $('frame'), title = $('title'), tag = $('tag'), root = document.documentElement;
 
-  // sidebar
-  document.getElementById('nav').innerHTML =
-    `<a data-s="home" href="#home" title="Home"><span class="ic">${ic('home')}</span><span class="lb">Home</span></a>` + TOOLS.map(t =>
-    `<a data-s="${esc(slug(t.href))}" href="#${esc(slug(t.href))}" title="${esc(t.name)}"><span class="ic">${ic(t.icon)}</span><span class="lb">${esc(t.name)}</span></a>`
+  // sidebar (colored icons) + tab bar on phones
+  $('nav').innerHTML =
+    `<a data-s="home" href="#home" title="Home" aria-label="Home"><span class="ic" style="color:var(--teal)">${ic('home')}</span><span class="lb">Home</span></a>` +
+    `<div class="sec">Tools</div>` +
+    TOOLS.map(t => `<a data-s="${esc(slug(t.href))}" href="#${esc(slug(t.href))}" title="${esc(t.name)}" aria-label="${esc(t.name)}"><span class="ic" style="color:var(--${t.color})">${ic(t.icon)}</span><span class="lb">${esc(t.name)}</span></a>`).join('');
+
+  // home: tools list + get started
+  $('inside').innerHTML = TOOLS.map(t =>
+    `<a class="row" href="#${esc(slug(t.href))}"><span class="sq" style="--c:var(--${t.color})">${ic(t.icon)}</span><span class="rt"><b>${esc(t.name)}</b><p>${esc(t.desc)}</p></span><span class="go">${ic('chevron')}</span></a>`
   ).join('');
+  $('start').setAttribute('href', '#' + slug(TOOLS[0].href));
 
-  // "What's inside" on the home page
-  document.getElementById('n-tools').textContent = TOOLS.length;
-  document.getElementById('inside').innerHTML = TOOLS.map(t =>
-    `<a class="row" href="#${esc(slug(t.href))}"><span class="ri">${ic(t.icon)}</span><span class="rt"><small>${esc(t.tag)}</small><b>${esc(t.name)}</b><p>${esc(t.desc)}</p></span><span class="go">${ic('chevron')}</span></a>`
-  ).join('');
-
-  // theme: Light / Dark (X dropped Dim in 2026); follows the device until you pick one
-  const root = document.documentElement, btns = document.querySelectorAll('.themes button');
-  function setTheme(t) {
+  // appearance: Auto / Light / Dark + Liquid Glass slider
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const segBtns = document.querySelectorAll('#seg button');
+  let mode = 'auto';
+  try { const v = localStorage.getItem('theme'); if (v === 'light' || v === 'dark' || v === 'auto') mode = v; else if (v === 'dim') mode = 'dark'; } catch (e) {}
+  function applyTheme() {
+    const t = mode === 'auto' ? (mq.matches ? 'dark' : 'light') : mode;
     root.dataset.theme = t;
-    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === t));
-    try { localStorage.setItem('theme', t); } catch (e) {}
+    segBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === mode));
     try { frame.contentWindow.postMessage({ theme: t }, '*'); } catch (e) {}
   }
-  let saved = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  try { const v = localStorage.getItem('theme'); if (v) saved = v === 'dim' ? 'dark' : v; } catch (e) {}
-  setTheme(saved);
-  btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
+  segBtns.forEach(b => b.addEventListener('click', () => { mode = b.dataset.set; try { localStorage.setItem('theme', mode); } catch (e) {} applyTheme(); }));
+  mq.addEventListener('change', () => { if (mode === 'auto') applyTheme(); });
+  applyTheme();
 
-  // home by default; a tool opens in the center column
+  const glass = $('glass');
+  glass.value = Math.round(parseFloat(getComputedStyle(root).getPropertyValue('--g') || .5) * 100);
+  glass.addEventListener('input', () => {
+    root.style.setProperty('--g', glass.value / 100);
+    try { localStorage.setItem('glass', glass.value / 100); } catch (e) {}
+  });
+
+  const pop = $('pop'), apBtn = $('apBtn');
+  function togglePop(open) { pop.hidden = !open; apBtn.setAttribute('aria-expanded', String(open)); }
+  apBtn.addEventListener('click', e => { e.stopPropagation(); togglePop(pop.hidden); });
+  document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) togglePop(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') togglePop(false); });
+
+  // home by default; a tool opens in the content area
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
     const t = TOOLS.find(x => slug(x.href) === id);
     document.body.classList.toggle('tool-open', !!t);
     document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.s === (t ? slug(t.href) : 'home')));
+    togglePop(false);
     if (t) {
       title.textContent = t.name;
       tag.textContent = t.tag;
@@ -296,6 +318,7 @@
       tag.textContent = 'Welcome';
       document.title = 'Jomayo Tools';
       frame.removeAttribute('src'); delete frame.dataset.src;
+      $('home').scrollIntoView && $('home').parentElement.scrollTo(0, 0);
     }
   }
   addEventListener('hashchange', route);
