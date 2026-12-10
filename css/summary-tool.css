@@ -1,0 +1,10 @@
+/* Extra styles for summary-tool.html */
+:root{--w:1400px}
+.upload-area{padding:24px;cursor:default}
+.upload-area input[type="file"]{display:block;margin:12px auto;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-family:inherit;cursor:pointer}
+.upload-area input[type="file"]::file-selector-button{background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:999px;padding:6px 14px;margin-right:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.table-wrapper{display:none;overflow:hidden}
+table{min-width:1400px;font-size:13px}
+tbody td{max-width:220px;word-break:break-word;line-height:1.5}
+tbody td:first-child{font-weight:600}
+@media (max-width:700px){table{min-width:1000px;font-size:12px}thead th,tbody td{padding:6px 8px}}
