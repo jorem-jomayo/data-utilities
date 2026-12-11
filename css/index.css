@@ -77,6 +77,29 @@
   .pane { min-height: 0; overflow-y: auto; position: relative; }
   .frame { display: none; width: 100%; height: 100%; border: 0; background: var(--bg); }
   body.tool-open .frame { display: block; }
+  /* skeleton shown while a tool loads (so the pane never flashes white) */
+  .frame { transition: opacity .2s; }
+  .skel {
+    position: absolute; inset: 0; z-index: 5; padding: 18px 22px; overflow: hidden; background: var(--bg);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s linear .2s;
+  }
+  body.loading .skel { opacity: 1; visibility: visible; transition: opacity 0s; }
+  body.loading .frame { opacity: 0; pointer-events: none; }
+  .sk {
+    display: block; border-radius: 12px; background: var(--fill);
+    background-image: linear-gradient(90deg, transparent 0%, var(--pill) 50%, transparent 100%);
+    background-size: 220% 100%; background-repeat: no-repeat; animation: shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+  .sk-title { height: 30px; width: 44%; max-width: 360px; }
+  .sk-sub { height: 14px; width: 66%; max-width: 520px; margin-top: 12px; }
+  .sk-pills { display: flex; gap: 8px; margin-top: 16px; }
+  .sk-pills .sk { height: 28px; width: 104px; border-radius: 999px; }
+  .sk-zone { height: 150px; border-radius: 22px; margin-top: 24px; }
+  .sk-card { margin-top: 20px; padding: 18px; border-radius: 18px; background: var(--card); display: grid; gap: 12px; }
+  .sk-card .sk { height: 13px; }
+  .sk-card .sk:nth-child(1) { width: 38%; height: 16px; } .sk-card .sk:nth-child(2) { width: 92%; }
+  .sk-card .sk:nth-child(3) { width: 78%; } .sk-card .sk:nth-child(4) { width: 86%; } .sk-card .sk:nth-child(5) { width: 54%; }
   body.tool-open .home { display: none; }
   body.tool-open .pane { overflow: hidden; }
 
@@ -156,4 +179,4 @@
     .hero h2 { font-size: 28px; }
     .pop { right: 10px; left: 10px; width: auto; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .sk { animation: none; } }
