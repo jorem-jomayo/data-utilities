@@ -64,10 +64,10 @@ Then go to http://localhost:8000.
 2. Open `js/tools.js` and add one line to the `TOOLS` array:
 
 ```js
-{ icon: "file", color: "green", name: "My New Tool", tag: "short label", href: "my-new-tool.html", desc: "One sentence on what it does." },
+{ icon: "file", color: "green", name: "My New Tool", tag: "short label", href: "my-new-tool.html", desc: "One sentence on what it does.", libs: [] },
 ```
 
-`icon` is a name from `js/icons.js` (for example `file`, `inbox`, `calendar`, `clipboard`, `top`), and `color` is one of `blue`, `orange`, `green`, `red`, `purple`, or `teal`.
+`icon` is a name from `js/icons.js` (for example `file`, `inbox`, `calendar`, `clipboard`, `top`), and `color` is one of `blue`, `orange`, `green`, `red`, `purple`, or `teal`. `libs` is optional: list any script files the page loads from a CDN, and the Home page will fetch them in the background so the tool opens faster.
 
 The sidebar item, the tab bar on phones, the page title, and the tools list on Home all update from that single line.
 
