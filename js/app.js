@@ -45,6 +45,26 @@ apBtn.addEventListener('click', e => { e.stopPropagation(); togglePop(pop.hidden
 document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) togglePop(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') togglePop(false); });
 
+// skeleton while a tool loads: hidden when the tool says it is ready, when the frame loads, or after 10 s
+let loadTimer;
+function setLoading(on) {
+  document.body.classList.toggle('loading', on);
+  clearTimeout(loadTimer);
+  if (on) loadTimer = setTimeout(() => setLoading(false), 10000);
+}
+const reveal = () => requestAnimationFrame(() => setLoading(false));
+frame.addEventListener('load', () => { if (frame.getAttribute('src')) reveal(); });
+addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.ready) reveal(); });
+
+// warm the cache with each tool's libraries while the browser is idle, so the next tool opens faster
+(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => {
+  const seen = new Set();
+  TOOLS.forEach(t => (t.libs || []).forEach(u => {
+    if (seen.has(u)) return; seen.add(u);
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = u; document.head.appendChild(l);
+  }));
+});
+
 // home by default; a tool opens in the content area
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
@@ -56,12 +76,12 @@ function route() {
     title.textContent = t.name;
     tag.textContent = t.tag;
     document.title = t.name + ' · Jomayo Tools';
-    if (frame.dataset.src !== t.href) { frame.dataset.src = t.href; frame.src = t.href + '?theme=' + root.dataset.theme; }
+    if (frame.dataset.src !== t.href) { frame.dataset.src = t.href; setLoading(true); frame.src = t.href + '?theme=' + root.dataset.theme; }
   } else {
     title.textContent = 'Home';
     tag.textContent = 'Welcome';
     document.title = 'Jomayo Tools';
-    frame.removeAttribute('src'); delete frame.dataset.src;
+    frame.removeAttribute('src'); delete frame.dataset.src; setLoading(false);
     $('home').scrollIntoView && $('home').parentElement.scrollTo(0, 0);
   }
 }
