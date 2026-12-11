@@ -12,7 +12,6 @@ A set of small, single-page web tools for everyday data processing: name formatt
 | Email Lookup | `email-lookup.html` | Paste the FINAL and copy the EMAIL ADDRESS. |
 | Get Reference Code | `reference-code.html` | Extracts the file from DLX and gets your correct REFERENCE CODE. |
 | PIF NEW ENDO Mapper | `pif-new-endo-mapper.html` | Generates SUMMARY PIF HOMELOAN NEW ENDO from your PIF Excel file. |
-| For Passes | `for-passes.html` | Extracts data from the RESULT sheet, filters BANK = "PIF HOME LOAN", splits CANCEL rows, and creates a UNIQ sheet. |
 
 ## Project structure
 
@@ -23,7 +22,6 @@ data-utilities/
 ├── email-lookup.html
 ├── reference-code.html
 ├── pif-new-endo-mapper.html
-├── for-passes.html
 ├── favicon.svg
 ├── css/
 │   ├── index.css               # Home page: window, Liquid Glass, tab bar
